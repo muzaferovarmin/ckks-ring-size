@@ -1,0 +1,18 @@
+cmake_minimum_required(VERSION 3.25.2)
+project(heferl_fides LANGUAGES CXX CUDA)
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CUDA_STANDARD 20)
+set(CMAKE_CUDA_STANDARD_REQUIRED ON)
+find_package(CUDAToolkit REQUIRED)
+find_package(fideslib CONFIG REQUIRED)
+find_package(OpenFHE 1.5.1 CONFIG EXACT REQUIRED)
+find_package(OpenMP REQUIRED)
+find_package(Threads REQUIRED)
+set_source_files_properties(worker.cpp PROPERTIES LANGUAGE CUDA)
+add_executable(heferl-fides-worker worker.cpp)
+target_include_directories(heferl-fides-worker PRIVATE
+    ${FIDESLIB_INCLUDE_PATH} ${OpenFHE_INCLUDE} ${OpenFHE_INCLUDE}/core ${OpenFHE_INCLUDE}/pke
+    ${OpenFHE_INCLUDE}/binfhe ${OpenFHE_INCLUDE}/third-party/include)
+target_link_libraries(heferl-fides-worker PRIVATE fideslib::fideslib OpenMP::OpenMP_CXX CUDA::cudart Threads::Threads)
+set_target_properties(heferl-fides-worker PROPERTIES CUDA_RESOLVE_DEVICE_SYMBOLS ON)
+install(TARGETS heferl-fides-worker RUNTIME DESTINATION bin)

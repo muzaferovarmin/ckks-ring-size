@@ -1,0 +1,46 @@
+{
+ "dataset": {
+  "kind": "yearprediction",
+  "path": "data/YearPredictionMSD.txt",
+  "validation_fraction": 0.2,
+  "feature_clip": 4.0,
+  "degree": 1,
+  "max_features": 20,
+  "max_train_rows": 126976
+ },
+ "hidden_layers": [
+  32
+ ],
+ "activations": [
+  "tanh"
+ ],
+ "initialization_scale": 0.125,
+ "quality_rmse": 10.0,
+ "units": "years",
+ "optimizer": "nesterov",
+ "momentum": 0.9,
+ "learning_rate": 0.01,
+ "update_rows": 16384,
+ "max_epochs": 5,
+ "patience": 5,
+ "seeds": [
+  7
+ ],
+ "fhe_seeds": [
+  7
+ ],
+ "fhe_repeats": 2,
+ "fhe_weights": [
+  "encrypted"
+ ],
+ "step_metrics": true,
+ "crypto": {
+  "ring_dim": 16384,
+  "slots": 8192,
+  "depth": 4,
+  "scaling_mod_size": 40,
+  "first_mod_size": 50,
+  "complex": true
+ },
+ "name": "density-B-rows-126976"
+}
