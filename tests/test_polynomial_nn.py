@@ -83,7 +83,8 @@ def test_ckks_encrypted_weights_match_plaintext_trajectory(hidden):
     """Workers see only ciphertext weights; deeper layers mix fresh weights with lower-level inputs."""
     spec = NetworkSpec(2, tuple(LayerSpec(units, 'poly_tanh3') for units in hidden) + (LayerSpec(1),), .5)
     # Two hidden layers need depth 16, which fits ring 32768 only with smaller moduli.
-    cfg = Config(chunk_size=4, nn_weight_block=0, ring_dim=32768, compute_depth_per_round=spec.polynomial_depth,
+    # Block packing (on by default) costs one more level than polynomial_depth.
+    cfg = Config(chunk_size=4, nn_weight_block=0, nn_pack_block=0, ring_dim=32768, compute_depth_per_round=spec.polynomial_depth,
                  scaling_mod_size=35, first_mod_size=45)
     model = FHENeuralNetwork.create(spec, cfg, seed=7)
     model.encrypted_weights = True
